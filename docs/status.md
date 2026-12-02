@@ -2,6 +2,17 @@
 
 Updated at the end of every session. Keep it to what the next session needs; history is in git.
 
+- **Issue #1 (2026-12-02, player report: PSP Go N1003 + latest FasterARK, freeze + power-off on Save):**
+  not the patch. Build 847b59f5 (v1.0.2), PPSSPP, fresh memstick: free roam -> Start -> Save/Load -> Save
+  opens the game's Save/Load screen and the firmware save dialog, completes ("Save completed") and writes
+  `PSP/SAVEDATA/ULJM05638_KARASUNOMORI_0000/` (shots `work/qa/bug1/save_flow`, memstick `work/qa/bug1/mem`;
+  the JP ISO does the same in `work/qa/bug1/jp_save`). SELECT in the Librarian's ADV does nothing on both
+  ISOs (it is a free-roam key: "SELECT End Roam"), `work/qa/bug1/en_sel2` / `jp_sel`. Symptom matches the
+  known ARK-4 r205+/ARK-5/FasterARK save-data crash (ARK-4 #727, FasterARK #1, ARK-5 #20; gone on r200 and
+  6.60; a plugin enabled in games reproduces it). Commented with that diagnosis and asked for the unpatched
+  ISO test on the same console plus a VSH-only plugin check; `docs/release-readme.txt` known issues now says
+  so. **Next:** waiting on the reporter's answer; do not close the issue until the JP-ISO test is in.
+
 - **Mail body wrap (2026-11-27, user report):** mail:08 breaks every 38 bytes by itself, like help:08: added to
   `batches.TABLE_WRAP` (35 chars), 68 bodies re-wrapped, scene `phone_mail_open` (opens + scrolls both ch1 mails,
   work/qa/warp/mailfix/). Build 847b59f5 smoke ok. **Next:** adopt the skill's new `boxes.py` here (export

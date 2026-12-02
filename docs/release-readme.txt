@@ -44,6 +44,10 @@ Known issues
 - Name entry: clear the default name before typing (letters added after "Shichidai" land past
   the field). The kana pages are still there.
 - Some 3D dungeon-room wall textures were checked in memory only, not on screen.
+- On ARK-4 r205 and later, and on ARK-5/FasterARK builds, a game opening or creating save data can
+  freeze the console and power it off. It is a known CFW bug that hits retail games too, not this
+  patch: ARK-4 issue #727, FasterARK issue #1, ARK-5 issue #20. ARK-4 r200 or ARK-4 under 6.60 do
+  not have it, and plugins (Category Lite, CXMB, ...) must be set to load in VSH only.
 
 
 Bugs and source
