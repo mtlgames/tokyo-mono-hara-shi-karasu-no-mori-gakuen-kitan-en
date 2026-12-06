@@ -155,6 +155,23 @@ see them. Other screens that print item names (shop, equip, battle/dungeon log `
   each name code at its longest value (`var_values`: 5-W player name, widest nickname "Big Bro WWWWW") <= 300
   bytes; a future pmyh use needs a byte limit of 160 instead.
 
+## Message log (SELECT in the ADV; verified 2026-12-06, `engine.backlog`, work/qa/bl_en3, bl_stress)
+- Ring: 255 entries x 40 bytes at ADVctx+0x1024 (ADVctx = *0x0922A718); entry +0 flag, +2 short, +4 type (<10 =
+  name table index), +5 text (29 bytes, used when flag != 0), +0x22/+0x23 args, +0x24 script pointer. Index at
+  ADVctx+0x37FC. Most entries hold only the pointer: the text is re-read when the log opens.
+- Extractor **0x089E6F44**(ptr, a1, a2): copies one script line (to `r`/`w`/`}`) into sp (109 bytes), splices names
+  (0x089EBEE0) into sp+0x6d (109), copies to a 109-byte static at seg1 0x7627C8 (busy globals from 0x762838), runs
+  the replace pass, returns the static. Callers 0x089E7D20, 0x089E846C, 0x089EA068.
+- Viewer struct (s1): text buffer at +1 (45 bytes; canvas node pointers from +0x30). Page build at 0x089E9D..
+  (whole page on SELECT), scroll fns 0x089E7930 / 0x089E7FF0 (R/L, one column each, spawned at x 500 and slid).
+  Each line: strcpy to viewer+1, replace pass, strlen, canvas via **0x089E72E4** (node; canvas at node+0x38; clip
+  x 12 w 448 set by 0x089F8B0C, which culls by the canvas x). JP: x 20 + 32 per line (newest left), y 8.
+- English: lines up to 120 bytes overflowed the extractor's frame (saved regs at sp+0xE0) and static, and
+  viewer+1 into the node pointers: crash. `engine.backlog`: extractor frame 0x180, its static writes and its result
+  go to a 256-byte buffer in the added segment, viewer copies go to another; canvases from 0x089E72E4 get a tag at
+  canvas+0x240 (inside the 510-byte text buffer every set-text clears), and the canvas draw stub (`shadow`) draws a
+  tagged canvas at x 18, y = 240 - (x - 20) * 0.5625 (rows 18 px, newest at the bottom; R scrolls up).
+
 ## Open (next steps)
 - Readability (polish): the left gradient panel (`adv/talk/adv_talk.g2d`, `adv_emotion2.gim`) covers only x 0-150;
   text has a dark outline and reads on bright backgrounds, so this is polish, not a blocker.

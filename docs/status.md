@@ -2,6 +2,14 @@
 
 Updated at the end of every session. Keep it to what the next session needs; history is in git.
 
+- **Message log (2026-12-06, user report: SELECT in a dialogue shows the log on one line, R crashes):** the log
+  re-reads each line from the script into JP-sized buffers (extractor 109 bytes, viewer 45) and English lines (up to
+  120 bytes) overflowed them (crash on SELECT in PPSSPP, on R for the user). Its columns overlapped once horizontal.
+  `engine.backlog` adds bigger buffers and turns the log into rows, newest at the bottom (docs/re/engine.md §Message
+  log). Verified on ch01 (work/qa/bl_en3: open, R/L scroll; work/qa/bl_stress: 80 messages, scroll to the oldest
+  line and back, reopen, {px} names). Build 716d6a1c, check ok, smoke ok. **Next:** lines wider than ~448 px run
+  over the frame's right edge and the R arrow (the frame is a graphic); no log scene in scenes.txt yet.
+
 - **Issue #2 (2026-12-06, name entry stops at 3 letters):** name entry opens through 0x0883ACFC with a1 = max
   chars: 3 for the two kanji name fields, 6 for the readings. `engine.NAME_FIELD_SITES` sets the 4 `a1 = 3` calls to 6
   (`NAME_FIELD_MAX`). Verified: scene `name_max` types "ABCDEe" (was "ABe"), new scene `name_read` shows the reading

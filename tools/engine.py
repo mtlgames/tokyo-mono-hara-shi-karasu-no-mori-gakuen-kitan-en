@@ -107,6 +107,7 @@ def patch(p: Patcher):
     menu_right(p)
     hud_name(p)
     shadow(p)
+    backlog(p)
     status_labels(p)
     status_name(p)
     ticker(p)
@@ -573,17 +574,174 @@ SHADOW_TAIL = """
     addiu $sp, $sp, 32
     jr $t5"""
 
+# Message log (SELECT in the ADV; docs/re/engine.md §Message log). The log keeps a 255-entry ring at ADVctx+0x1024
+# (40 bytes each, a script pointer at +0x24) and on opening re-reads each line from the script: the extractor
+# 0x089E6F44 (109-byte stack and static buffers) returns it, then the viewer (page build 0x089E9B..; scroll
+# 0x089E7930 / 0x089E7FF0) copies it into a 45-byte buffer at viewer+1 and makes one canvas per line through
+# 0x089E72E4, columns 32 px apart (newest at x 20, older to the right; scrolling slides them sideways). English lines
+# (up to ~120 bytes) overflowed both buffers (crash on SELECT or R), and drawn horizontally the columns overlapped on
+# one row. Fixes: the extractor gets a bigger frame and writes its result to OUT in the added segment, the viewer
+# copies into BUF; the line canvases are tagged with BACKLOG_MAGIC (inside their 510-byte text buffer, which every
+# set-text clears) and the canvas draw stub turns a tagged canvas's column x into a row y (newest at the bottom).
+BACKLOG_MAGIC = 0x474F4C42
+BACKLOG_X_NEW = 20.0    # newest column's x
+BACKLOG_K = 0.5625      # 18 px rows from 32 px columns: the JP's 14 visible columns (x 20-436) fill y 6-240
+BACKLOG_Y_NEW = 240.0   # newest row's y (the frame's orange bar starts ~258)
+BACKLOG_X = 18.0        # the frame's left line is at x 14; a 464 px line ends at the screen edge
+# the line canvases' clip (x 12-460) culls by the column x, before the turn: it hides rows past the frame's top and bar
+BACKLOG_XY = """
+    lbu $t0, 0x1f7($a1)
+    lbu $t1, 0x1f8($a1)
+    sll $t1, $t1, 8
+    or $t0, $t0, $t1
+    lbu $t1, 0x1f9($a1)
+    sll $t1, $t1, 16
+    or $t0, $t0, $t1
+    lbu $t1, 0x1fa($a1)
+    sll $t1, $t1, 24
+    or $t0, $t0, $t1
+    lui $t1, {mhi}
+    ori $t1, $t1, {mlo}
+    bne $t0, $t1, notlog
+    lui $at, {x_new}
+    mtc1 $at, $f0
+    sub.s $f0, $f12, $f0
+    lui $at, {k}
+    mtc1 $at, $f1
+    mul.s $f0, $f0, $f1
+    lui $at, {base}
+    mtc1 $at, $f13
+    sub.s $f13, $f13, $f0
+    lui $at, {x0}
+    mtc1 $at, $f12
+notlog:"""  # a1 = canvas + 0x49 (byte loads: ADV canvases are only 2-aligned); the tag sits at canvas + 0x240
+EXTRACT, STRCAT, STRNCPY, STRCPY, REPLACE, LOG_LINE = (0x089E6F44, 0x08A82888, 0x08A82CB4, 0x08A82AAC, 0x089EE5FC,
+                                                       0x089E72E4)
+LOG_OUT, LOG_BUF = 0x200, 0x300  # segment offsets of the two 0x100-byte line buffers
+LOG_EXW = """
+    addiu $sp, $sp, -16
+    sw $ra, 0($sp)
+    bal here
+here:
+    addiu $t0, $ra, {out}
+    sw $t0, 4($sp)
+    addiu $t1, $t0, 0x100
+clr:
+    sw $zero, 0($t0)
+    addiu $t0, $t0, 4
+    bne $t0, $t1, clr
+    lui $t5, {hi}
+    ori $t5, $t5, {lo}
+    addu $t5, $ra, $t5
+    jalr $t5
+    lw $v0, 4($sp)
+    lw $ra, 0($sp)
+    addiu $sp, $sp, 16
+    jr $ra
+"""  # extractor callers: OUT zeroed (the static it replaces was), call it, return OUT
+LOG_TO = """
+    move $t8, $ra
+    bal here
+here:
+    addiu {reg}, $ra, {buf}{also}
+    lui $t5, {hi}
+    ori $t5, $t5, {lo}
+    addu $t5, $ra, $t5
+    move $ra, $t8
+    jr $t5
+"""  # reg = a buffer in the segment, then on to the original call
+LOG_MARK = """
+    addiu $sp, $sp, -16
+    sw $ra, 0($sp)
+    bal here
+here:
+    lui $t5, {hi}
+    ori $t5, $t5, {lo}
+    addu $t5, $ra, $t5
+    jalr $t5
+    lui $t0, {mhi}
+    ori $t0, $t0, {mlo}
+    beq $v0, $zero, skip
+    lw $t2, 0x38($v0)
+    beq $t2, $zero, skip
+    sb $t0, 0x240($t2)
+    srl $t1, $t0, 8
+    sb $t1, 0x241($t2)
+    srl $t1, $t0, 16
+    sb $t1, 0x242($t2)
+    srl $t1, $t0, 24
+    sb $t1, 0x243($t2)
+skip:
+    lw $ra, 0($sp)
+    addiu $sp, $sp, 16
+    jr $ra
+"""  # line canvas maker callers: make it (v0 = node, its canvas at +0x38), tag the canvas
 
-def shadow(p):
+
+def backlog(p):
     import eboot
-    size = 0x200
+    size = 0x400
     va = eboot.add_segment(p.d, bytes(size))
     off = len(p.d) - size
     ram = eboot.LOAD + va
-    st = (GE_STATE - (ram + 4 * 9)) & 0xFFFFFFFF  # $ra after the bal (7 saves, bal, its nop)
+    at = [0]
+
+    def stub(src, target, **kw):
+        """Assemble src at the next free code offset; {hi}/{lo} = target - here, {out}/{buf} = buffer - here."""
+        a = ram + at[0]
+        fill = lambda here: src.format(hi=((target - here) & 0xFFFFFFFF) >> 16, lo=(target - here) & 0xFFFF,
+                                       out=ram + LOG_OUT - here, buf=ram + LOG_BUF - here, **kw)
+        here = a + len(p.ks.asm(fill(a).split("here:")[0] + "here:\n    nop", a)[0]) - 4
+        code = bytes(p.ks.asm(fill(here), a)[0])
+        assert at[0] + len(code) <= LOG_OUT, at[0] + len(code)
+        p.d[off + at[0]:off + at[0] + len(code)] = code
+        at[0] += len(code)
+        return a - eboot.LOAD
+
+    to = lambda target, reg="$a0", buf="out", also="": stub(LOG_TO.replace("{buf}", "{" + buf + "}"), target,
+                                                             reg=reg, also=also)
+    exw = stub(LOG_EXW, EXTRACT)
+    for site in (0x089E7D20, 0x089E846C, 0x089EA068):
+        jal_to(p, site, EXTRACT, exw)
+    # inside the extractor: every write to its 109-byte static goes to OUT (its a0 is the static at each of these)
+    for target, sites in ((STRCAT, (0x089E7048, 0x089E711C, 0x089E7160, 0x089E71B8)), (STRNCPY, (0x089E70FC,)),
+                          (REPLACE, (0x089E7050, 0x089E7168)), (STRCPY, (0x089E705C, 0x089E7174))):
+        v = to(target)
+        for site in sites:
+            jal_to(p, site, target, v)
+    # its frame 0x100 -> 0x180: the 2nd buffer (sp+0x6d) holds 243 bytes, saved registers at 0x160..0x174
+    for addr, word in ((0x089E6F48, 0xAFB200E8), (0x089E6F50, 0xAFB400F0), (0x089E6F5C, 0xAFB300EC),
+                       (0x089E6F68, 0xAFB100E4), (0x089E6F70, 0xAFB000E0), (0x089E6F7C, 0xAFBF00F4)):
+        p.asm(addr, ".word " + hex(word + 0x80), [word])
+    for base in (0x089E7068, 0x089E7180):
+        for k, word in enumerate((0x8FBF00F4, 0x8FB400F0, 0x8FB300EC, 0x8FB200E8, 0x8FB100E4, 0x8FB000E0)):
+            p.asm(base + 4 * k, ".word " + hex(word + 0x80), [word])
+        p.asm(base + 0x1C, "addiu $sp, $sp, 0x180", [0x27BD0100])
+    p.asm(0x089E6F44, "addiu $sp, $sp, -0x180", [0x27BDFF00])
+    # viewer: the first copy into viewer+1 after each `reg = viewer + 1` points reg at BUF
+    for reg, sites in (("$s2", (0x089E7A80, 0x089E7D2C, 0x089E7E58)), ("$s3", (0x089E8180, 0x089E8420, 0x089E8478)),
+                       ("$s4", (0x089E9E58, 0x089EA074))):
+        v = to(STRCPY, reg, "buf", f"\n    move $a0, {reg}")
+        for site in sites:
+            jal_to(p, site, STRCPY, v)
+    mark = stub(LOG_MARK, LOG_LINE, mhi=BACKLOG_MAGIC >> 16, mlo=BACKLOG_MAGIC & 0xFFFF)
+    for site in (0x089E7B94, 0x089E8280, 0x089E9F2C):
+        jal_to(p, site, LOG_LINE, mark)
+
+
+def shadow(p):
+    import eboot
+    size = 0x240
+    va = eboot.add_segment(p.d, bytes(size))
+    off = len(p.d) - size
+    ram = eboot.LOAD + va
+    pre =BACKLOG_XY.format(mhi=BACKLOG_MAGIC >> 16, mlo=BACKLOG_MAGIC & 0xFFFF, x_new=hex(hi(BACKLOG_X_NEW)),
+                            k=hex(hi(BACKLOG_K)), base=hex(hi(BACKLOG_Y_NEW)), x0=hex(hi(BACKLOG_X)))
+    n_pre = len(p.ks.asm(pre + "\n    nop", ram)[0]) - 4
+    st = (GE_STATE - (ram + n_pre + 4 * 9)) & 0xFFFFFFFF  # $ra after the bal (7 saves, bal, its nop)
     d = GE_STATE - VDRAW
     args = dict(d_hi=d >> 16, d_lo=d & 0xFFFF)
-    src = (SHADOW_HEAD.format(st_hi=st >> 16, st_lo=st & 0xFFFF)
+    src = (pre + SHADOW_HEAD.format(st_hi=st >> 16, st_lo=st & 0xFFFF)
            + "".join(SHADOW_PASS.format(dx=hex(hi(dx)), dy=hex(hi(dy)), **args) for dx, dy in SHADOW)
            + SHADOW_TAIL.format(**args))
     code = bytes(p.ks.asm(src, ram)[0])
