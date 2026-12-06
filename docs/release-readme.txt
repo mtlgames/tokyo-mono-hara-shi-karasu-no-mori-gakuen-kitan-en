@@ -40,6 +40,11 @@ dictionary, mail and system messages; the title screen, menus and banners drawn 
 chapter cards and movies' on-screen text; the credits (staff names in Western order).
 Voiced lines and songs stay Japanese audio.
 
+Changes in v1.0.3
+- Name entry: the name fields take 6 letters (were cut at 3). Thanks to Raphixia for the report.
+- Message log (SELECT during dialogue): no longer crashes on opening or scrolling with R/L, and
+  the lines show as readable rows, newest at the bottom.
+
 Known issues
 - Name entry: clear the default name before typing (letters added after "Shichidai" land past
   the field). The kana pages are still there.

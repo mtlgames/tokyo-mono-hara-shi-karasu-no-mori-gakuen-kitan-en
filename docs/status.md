@@ -9,6 +9,9 @@ Updated at the end of every session. Keep it to what the next session needs; his
   log). Verified on ch01 (work/qa/bl_en3: open, R/L scroll; work/qa/bl_stress: 80 messages, scroll to the oldest
   line and back, reopen, {px} names). Build 716d6a1c, check ok, smoke ok. **Next:** lines wider than ~448 px run
   over the frame's right edge and the R arrow (the frame is a graphic); no log scene in scenes.txt yet.
+- **v1.0.3 published (2026-12-06, user asked):** issue #2 name fields + message log fix; readme credits the
+  issue #2 reporter (Raphixia). `release.py --version 1.0.3` all steps pass (gate: hotfix waiver approved by the user
+  for 716d6a1c), xdelta sha1 77d2cbec, zip sha1 250a1625.
 
 - **Issue #2 (2026-12-06, name entry stops at 3 letters):** name entry opens through 0x0883ACFC with a1 = max
   chars: 3 for the two kanji name fields, 6 for the readings. `engine.NAME_FIELD_SITES` sets the 4 `a1 = 3` calls to 6
