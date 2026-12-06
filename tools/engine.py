@@ -22,6 +22,8 @@ CAP_TEXT = (0.0, 32.0)    # location caption text (original 368, 32); insert.py 
 CHOICE_PITCH = 20.0       # px between .ksf choice rows (original: columns 32 px apart)
 CHOICE_BAR_DY = 3         # choice cursor bar y on row 0 = rows' y0 (89 in a dialogue choice) + 3; fill y-6..y+h+6
 CHOICE_BAR_H = 10.0
+NAME_FIELD_SITES = (0x089A7040, 0x089A8BD8, 0x089A8FD0, 0x089A9BB8)  # every `a1 = 3` call of 0x0883ACFC
+NAME_FIELD_MAX = 6    # = the readings' limit, which dialogue {pn} shows
 NAME_TAB_CENTRE = 24  # Hira (30 px) at x 9, Kata/ABC (32) at 8: ink 2 px clear of the borders (f003880 name_entry)
 
 
@@ -91,6 +93,10 @@ def patch(p: Patcher):
     # name entry mode tabs (Hira/Kata/ABC, eboot 2b1518..): drawn at x 10.0 (0x0883A500), tabs inside x 8-39, so
     # "Kata"/"ABC" (32 px) lost their last letter and a fixed x left "Hira" on the selected tab's border: centred
     right_align(p, 0x0883A508, NAME_TAB_CENTRE, centre=True)
+    # name entry open 0x0883ACFC, a1 = max chars: 3 for the kanji name fields (6 for readings) left English names at 3
+    # letters (issue #2); the save keeps 32 bytes a name
+    for site in NAME_FIELD_SITES:
+        p.asm(site, f"addiu $a1, $zero, {NAME_FIELD_MAX}", [0x24050003])
     # phone Profile Book submenu labels (Locked/Profile/Report Card) at x 294.0: "Report Card" touched the bezel (~374)
     for site in (0x0893D38C, 0x0893D5E4, 0x0893D660, 0x0893D6C8):
         p.asm(site, f"lui $at, {hi(290.0):#x}", [0x3C014393])

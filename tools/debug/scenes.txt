@@ -9,6 +9,8 @@ name_entry newgame mash=2400:circle
 name_type  from=name_entry route=6 cross;20 -;6 cross;20 -;6 cross;20 -;6 cross;20 -;6 cross;20 -;6 cross;20 -;6 cross;20 -;6 cross;20 -;6 cross;20 -;6 cross;20 -;6 cross;20 -;6 cross;20 -;6 cross;20 -;6 cross;20 -;6 cross;20 -;6 cross;20 -;6 triangle;30 -;6 triangle;30 -;6 circle;20 -;6 right;20 -;6 circle;20 -;6 right;20 -;6 circle;20 -;6 right;20 -;6 circle;20 -;6 right;20 -;6 circle;20 -;6 right;20 -;6 circle;20 -;6 right;20 -;6 circle;20 -;6 right;20 -;6 circle;20 -;6 right;20 -;6 circle;20 -;6 right;20 -;6 circle;20 -;60 -
 name_done  newgame mash=1300:circle route=200 -;10 start;90 -;10 start;90 -;10 start;90 -;10 start;90 -;10 start;90 -;10 start;90 -;10 start;90 -;10 start;90 -
 name_max   from=name_type route=6 circle;30 -;6 circle;30 -;6 circle;30 -;6 circle;30 -;6 circle;30 -;6 circle;30 -;6 circle;30 -;6 circle;30 -;6 circle;30 -;6 circle;30 -;6 circle;30 -;6 circle;30 -;60 -
+# next field (START), clear it, type 12: each field stops at engine.NAME_FIELD_MAX (issue #2)
+name_read  from=name_max route=6 start;90 -;6 cross;20 -;6 cross;20 -;6 cross;20 -;6 cross;20 -;6 cross;20 -;6 cross;20 -;6 cross;20 -;6 cross;20 -;6 cross;20 -;6 cross;20 -;6 cross;20 -;6 cross;20 -;6 cross;20 -;6 cross;20 -;6 cross;20 -;6 cross;20 -;6 circle;30 -;6 circle;30 -;6 circle;30 -;6 circle;30 -;6 circle;30 -;6 circle;30 -;6 circle;30 -;6 circle;30 -;6 circle;30 -;6 circle;30 -;6 circle;30 -;6 circle;30 -;60 -
 prologue   script=MS00_00 mash=600:circle
 ch01       script=MS01_00 mash=900:circle
 ch02       script=MS02_00 mash=900:circle

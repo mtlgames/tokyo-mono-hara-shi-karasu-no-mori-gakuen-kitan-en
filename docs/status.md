@@ -2,6 +2,12 @@
 
 Updated at the end of every session. Keep it to what the next session needs; history is in git.
 
+- **Issue #2 (2026-12-06, name entry stops at 3 letters):** name entry opens through 0x0883ACFC with a1 = max
+  chars: 3 for the two kanji name fields, 6 for the readings. `engine.NAME_FIELD_SITES` sets the 4 `a1 = 3` calls to 6
+  (`NAME_FIELD_MAX`). Verified: scene `name_max` types "ABCDEe" (was "ABe"), new scene `name_read` shows the reading
+  field also stops at 6 (work/qa/warp/i2/). Build 941934dd, check + smoke ok. **Next:** readings (dialogue {pn})
+  always took 6, but D18 and `batches.NAME_ENTRY` lint 5 W's: decide whether to re-wrap at 6 W's. Issue's item 1
+  (10 fps) not looked at.
 - **Issue #1 (2026-12-02, player report: PSP Go N1003 + latest FasterARK, freeze + power-off on Save):**
   not the patch. Build 847b59f5 (v1.0.2), PPSSPP, fresh memstick: free roam -> Start -> Save/Load -> Save
   opens the game's Save/Load screen and the firmware save dialog, completes ("Save completed") and writes
