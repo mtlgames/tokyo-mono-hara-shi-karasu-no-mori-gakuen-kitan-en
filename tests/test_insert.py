@@ -217,3 +217,12 @@ def test_non_text_never_marked(sc):
     cells = [x for x in sc["eboot.json"] if insert.non_text(x)]
     assert len(cells) == 335 and all(  # 241 name-entry/ASCII + 94 glyph/kinsoku/markup tables (phase 6)
 t.get(x, "eboot", 3) is None for x in cells)
+
+
+def test_format_buffer_lint():
+    """Issue #4: the BGM notice + the longest clctbgm name overran the 80-byte myroom sprintf buffer."""
+    import batches
+    e = {"id": "systemtext:0248:00", "jp": "コレクションＢＧＭ\n「%s」を\n手に入れました。\n自室の棚に配置します。"}
+    old = 'Obtained the BGM collection item "%s". It will be\nplaced on the shelf in your room.'
+    assert batches.width_problems(e, old)
+    assert not batches.width_problems(e, 'Obtained BGM "%s".\nIt goes on your room shelf.')

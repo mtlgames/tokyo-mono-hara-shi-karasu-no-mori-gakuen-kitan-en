@@ -1377,19 +1377,19 @@
   "id": "systemtext:0248:00",
   "jp": "コレクションＢＧＭ\n「%s」を\n手に入れました。\n自室の棚に配置します。",
   "refs": 1,
-  "en": "Obtained the BGM collection item \"%s\". It will be\nplaced on the shelf in your room."
+  "en": "Obtained BGM \"%s\".\nIt goes on your room shelf."
  },
  {
   "id": "systemtext:0249:00",
   "jp": "着信メロディ\n「%s」を\n手に入れました。\n携帯設定から選択できます。",
   "refs": 1,
-  "en": "Obtained the ringtone \"%s\". You can select it\nfrom the phone settings."
+  "en": "Got ringtone \"%s\".\nSet it on your phone."
  },
  {
   "id": "systemtext:0250:00",
   "jp": "インテリア「%s」を\n手に入れました。\n自室に配置します。",
   "refs": 1,
-  "en": "Obtained the interior item \"%s\". It will be\nplaced in your room."
+  "en": "Obtained the interior item \"%s\".\nIt goes in your room."
  },
  {
   "id": "systemtext:0251:00",

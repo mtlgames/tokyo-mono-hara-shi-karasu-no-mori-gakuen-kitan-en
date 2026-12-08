@@ -298,6 +298,11 @@ def width_problems(entry, en):
             if w > engine.FLOOR_MAX:
                 return [f"list name over {engine.FLOOR_MAX}px in advfont14 ({w})"]
     else:
+        if entry["id"] in FORMAT_BUF:
+            arg, buf = FORMAT_BUF[entry["id"]]
+            n = len(en.encode("cp932")) - 2 + longest_en(arg) + 1
+            if n > buf:
+                return [f"sprintf'd with the longest {arg} into a {buf}-byte stack buffer: {n} bytes"]
         line, total, n = table_limit(entry)
         s = "\n".join(lines)
         if len(s) > total or len(lines) > n or any(len(x) > line for x in lines):
@@ -311,6 +316,19 @@ def width_problems(entry, en):
 # px limits per table column, in sysfont18 px (the box draws smaller, but in proportion): buddy bubble lines of
 # 222 px touch the chevron's right border (battle final frame, worker 16)
 TABLE_PX = {"buddymes:08": 215}
+
+# "%s" notices the EBOOT sprintf's into a stack buffer (id: (table:col of the %s value, bytes incl. NUL)). Package
+# rewards in myroom (0x08967770) use 80 bytes: the 102-byte BGM notice crashed there (issue #4); valuables 128.
+FORMAT_BUF = {"systemtext:0245:00": ("hanafuda:04", 48), "systemtext:0248:00": ("clctbgm:00", 80),
+              "systemtext:0249:00": ("clctmelody:00", 80), "systemtext:0250:00": ("clctinterior:00", 80),
+              "systemtext:0251:00": ("item:04", 128), "systemtext:0252:00": ("item:04", 128)}
+
+
+@lru_cache(None)
+def longest_en(key):
+    stem, col = key.split(":")
+    es = json.loads((SCRIPT / "tables" / f"{stem}.json").read_text(encoding="utf-8"))
+    return max(len((e.get("en") or "").encode("cp932")) for e in es if e["id"].endswith(f":{col}"))
 
 
 def encodable(char, entry=None):
