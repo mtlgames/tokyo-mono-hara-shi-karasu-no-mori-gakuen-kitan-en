@@ -29,6 +29,17 @@ Updated at the end of every session. Keep it to what the next session needs; his
   6.60; a plugin enabled in games reproduces it). Commented with that diagnosis and asked for the unpatched
   ISO test on the same console plus a VSH-only plugin check; `docs/release-readme.txt` known issues now says
   so. **Next:** waiting on the reporter's answer; do not close the issue until the JP-ISO test is in.
+- **Issue #4 (2026-12-08, PPSSPP 1.20.4, v1.0.3): crash on opening the Yes!! Subliminal prize package in My Room
+  (ch5 afternoon, after buying an instrument).** Not reproduced: no save attached, and no warp reaches a package
+  yet. Asked the reporter for a .ppst or SAVEDATA (2026-12-09). RE so far (EBOOT runtime = vaddr + 0x08804000):
+  package-open object 0x0895F978 (jump table, 7 states); at 0x0895FB00 it sprintf's systemtext 251/252
+  ("Obtained the valuable "%s"") with item name (item table, id at obj+0x24) into a 0x80-byte stack buffer and
+  shows dialog 0x1FE58 titled "Key Item Obtained". Sender list 0x08962A94 (6 rows/page): sender byte 0x34 =
+  inline lwl/lwr copy of eboot:2b4bb4 "Yes!! Subliminal" from its ORIGINAL address (never relocate that
+  string), <10 = name table, else systemtext 571 "Client". Its rows come from table mgr +0x7BC (164 rows x 0x1C,
+  flags: +4 -> state+0x6864 bitset, +6 -> state+0x6850); setting all 0x6864 bits + room=3 showed no package
+  hotspot, so arrival is queued elsewhere (state+0x25559/+0x25560 touched by myroom code: next lead).
+  **Next:** repro from the reporter's save; check that the item name / the dialog wrap fits.
 
 - **Mail body wrap (2026-11-27, user report):** mail:08 breaks every 38 bytes by itself, like help:08: added to
   `batches.TABLE_WRAP` (35 chars), 68 bodies re-wrapped, scene `phone_mail_open` (opens + scrolls both ch1 mails,
