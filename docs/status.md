@@ -2,6 +2,19 @@
 
 Updated at the end of every session. Keep it to what the next session needs; history is in git.
 
+- **Issue #5 (2026-12-09, v1.0.4, text running off boxes; reporter Raphixia):** five fixes. (1) Quest shop hand-in
+  popup questshoptext 28-30 -> Details/Report/Decline (70 px; verified, scene `shop_buy`). (2) Quest title ticker
+  (My Quests, top bar) glued its words ("Gojo BridgeVia the West Door"): `engine.quest_title` routes the 6 strcat
+  calls of 0x0896C3F8 through a stub that adds a space at each join (verified in RAM + shot: "Tang Port Northeast of
+  water Charge in"). (3) Report card partner skill descriptions systemtext 462-479 condensed to 2 lines of 216 px
+  advfont14, stat 498 "Boost", (4) Love row 528 without its formula (D26); new lint `batches.MENU_BOX`. (5) Phone
+  glossary body dictionary:10 self-wraps at 38 bytes like mail: `TABLE_WRAP` 35, 164 bodies re-wrapped (3 longest
+  lose their blank lines to stay within JP's 27 lines). (3)-(5) NOT seen in game: no warp reaches a partner's report
+  card or an owned glossary entry; widths come from the reporter's shots (every cut line measured 225-233 px).
+  Build 0415746b, check + smoke ok. `shop_buy` buys a random quest (fee/quest vary per run). **Next:** reply on the
+  issue with the build; reporter may send more entries; a scene with partners/glossary entries would let (3)-(5) be
+  verified.
+
 - **Message log (2026-12-06, user report: SELECT in a dialogue shows the log on one line, R crashes):** the log
   re-reads each line from the script into JP-sized buffers (extractor 109 bytes, viewer 45) and English lines (up to
   120 bytes) overflowed them (crash on SELECT in PPSSPP, on R for the user). Its columns overlapped once horizontal.

@@ -115,6 +115,7 @@ def patch(p: Patcher):
     money_plate(p)
     phone_settings(p)
     help_bars(p)
+    quest_title(p)
     # choice keys: LEFT (0x80) = next, RIGHT (0x20) = previous -> DOWN (0x40), UP (0x10)
     p.asm(0x089F2A10, "andi $v0, $v0, 0x40", [0x30420080])
     p.asm(0x089F2A2C, "andi $v0, $v0, 0x10", [0x30420020])
@@ -771,6 +772,67 @@ def hud_name(p):
 # 32 bytes it is static (0x08940AF8), longer it scrolls a 32-byte window in 2-byte steps (0x08940ECC reset,
 # 0x08940F18 window end). 32 JP bytes are 16 chars (~175 px); 32 ASCII chars run ~35 px past the panel.
 TICKER_BYTES = 24  # 26 ended at x 365 of the panel's 367 (work/qa/warp/w6/dun_oxas); even: the scroll steps 2 bytes
+
+
+# Quest shop My Quests title line (0x0896C3F8): strcpy + 6 strcat of quest words (place, enemy, kill from 0x576C,
+# hint parts from 0x44EC) into one buffer, cut at 48 bytes + "...". JP needs no separator: English read
+# "Gojo BridgeVia the West DoorBrave south wind" (issue #5). The strcat calls go through a stub that first appends
+# a space, unless either side is empty or already has one at the join (ASCII space, newline, full-width 0x8140).
+# keystone fills every delay slot with a nop: no instruction below may rely on running in one.
+STRCAT = 0x08A82888
+QUEST_CATS = (0x0896C438, 0x0896C454, 0x0896C470, 0x0896C48C, 0x0896C4A8, 0x0896C4C4)
+CAT_SPACE = """
+    lbu $t0, 0($a0)
+    beqz $t0, cat
+    lbu $t1, 0($a1)
+    beqz $t1, cat
+    addiu $t2, $zero, 0x20
+    beq $t1, $t2, cat
+    addiu $t2, $zero, 0x0A
+    beq $t1, $t2, cat
+    addiu $t2, $zero, 0x81
+    beq $t1, $t2, cat
+    move $t3, $a0
+end:
+    addiu $t3, $t3, 1
+    lbu $t0, 0($t3)
+    bnez $t0, end
+    lbu $t0, -1($t3)
+    addiu $t2, $zero, 0x20
+    beq $t0, $t2, cat
+    addiu $t2, $zero, 0x0A
+    beq $t0, $t2, cat
+    addiu $t2, $zero, 0x40
+    beq $t0, $t2, cat
+    addiu $t2, $zero, 0x20
+    sb $t2, 0($t3)
+    sb $zero, 1($t3)
+cat:
+    move $t8, $ra
+    bal here
+here:
+    move $t9, $ra
+    move $ra, $t8
+    lui $t5, {dhi}
+    ori $t5, $t5, {dlo}
+    addu $t5, $t9, $t5
+    jr $t5
+"""
+
+
+def quest_title(p):
+    import eboot
+    va = eboot.add_segment(p.d, bytes(0x100))
+    off = len(p.d) - 0x100
+    ram = eboot.LOAD + va
+    words = struct.unpack("<64I", bytes(p.ks.asm(CAT_SPACE.format(dhi=0, dlo=0), ram)[0]).ljust(0x100, b"\0"))
+    bal = next(i for i, w in enumerate(words) if w >> 16 == 0x0411)
+    delta = (STRCAT - (ram + 4 * bal + 8)) & 0xFFFFFFFF  # $ra after the bal = bal + 8 (as in HUDNAME)
+    code = bytes(p.ks.asm(CAT_SPACE.format(dhi=delta >> 16, dlo=delta & 0xFFFF), ram)[0])
+    assert len(code) <= 0x100, len(code)
+    p.d[off:off + len(code)] = code
+    for site in QUEST_CATS:
+        jal_to(p, site, STRCAT, va)
 
 
 def ticker(p):

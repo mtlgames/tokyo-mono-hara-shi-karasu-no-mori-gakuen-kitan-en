@@ -2301,103 +2301,103 @@
   "id": "systemtext:0462:00",
   "jp": "札の情報を封じる鬼札の焔。\n敵にダメージを与える。",
   "refs": 1,
-  "en": "The flame of the Demon Card, which seals a card's\npower. Damages enemies."
+  "en": "The Demon Card's sealing\nflame. Damages enemies."
  },
  {
   "id": "systemtext:0463:00",
   "jp": "雁の風の力をまとった正拳突き。\n敵にダメージを与える。",
   "refs": 1,
-  "en": "A straight punch wrapped in the wind power of the\nGeese card. Damages enemies."
+  "en": "A punch in the Geese card's\nwind. Damages enemies."
  },
  {
   "id": "systemtext:0464:00",
   "jp": "水のオーラをまとった拳による攻撃\n一定確率で麻痺状態にする。",
   "refs": 1,
-  "en": "A punch wrapped in an aura of water. May\nparalyze."
+  "en": "A punch wrapped in an aura\nof water. May paralyze."
  },
  {
   "id": "systemtext:0465:00",
   "jp": "札の力をこめて歌い傷を癒す。\nＨＰが回復する。",
   "refs": 1,
-  "en": "A song filled with a card's power that heals\nwounds. Restores HP."
+  "en": "A song of card power that\nheals wounds. Restores HP."
  },
  {
   "id": "systemtext:0466:00",
   "jp": "札の加護をもつ刀による居合攻撃。\n仲間が秋の札憑きならば攻撃力増加",
   "refs": 1,
-  "en": "A quick-draw strike with a sword blessed by a\ncard. Attack up if a partner is Autumn\nCard-Possessed."
+  "en": "Quick-draw slash. Up with an\nAutumn Card-Possessed ally."
  },
  {
   "id": "systemtext:0467:00",
   "jp": "札の加護をもつ文房具の投擲攻撃。\n必ず弱点に命中する。",
   "refs": 1,
-  "en": "Throws stationery blessed by a card. Always hits\na weak point."
+  "en": "Throws blessed stationery.\nAlways hits a weak point."
  },
  {
   "id": "systemtext:0468:00",
   "jp": "札を投げて表が出たら攻撃するまで\n範囲内の敵に数ターン気づかれない",
   "refs": 1,
-  "en": "Tosses a card; on heads, enemies in range won't\nnotice you for a few turns, until you attack."
+  "en": "Heads: foes in range miss you\nfor turns, until you attack."
  },
  {
   "id": "systemtext:0469:00",
   "jp": "二本のトンファーを使った攻撃。\n衝撃波が一直線に伸びる。",
   "refs": 1,
-  "en": "An attack with twin tonfa. Sends a shockwave in a\nstraight line."
+  "en": "Twin tonfa strike. Sends a\nshockwave in a straight line."
  },
  {
   "id": "systemtext:0470:00",
   "jp": "範囲内の敵へ攻撃し、当たった敵の\n弱点が数ターン見えるようになる。",
   "refs": 1,
-  "en": "Attacks enemies in range and reveals the weak\npoints of those hit for a few turns."
+  "en": "Hits foes in range; their weak\npoints show for a few turns."
  },
  {
   "id": "systemtext:0471:00",
   "jp": "敵の体力を奪う鱗粉を撒く攻撃。\n一定確率で封呪状態にする。",
   "refs": 1,
-  "en": "Scatters wing dust that saps enemy\nstamina. May inflict Seal Curse."
+  "en": "Wing dust that saps stamina.\nMay inflict Seal Curse."
  },
  {
   "id": "systemtext:0472:00",
   "jp": "退魔札を無数の針に変えて攻撃。\n一定確率で麻痺状態にする。",
   "refs": 1,
-  "en": "Turns exorcism talismans into countless needles.\nMay paralyze."
+  "en": "Turns exorcism talismans into\nneedles. May paralyze."
  },
  {
   "id": "systemtext:0473:00",
   "jp": "魅惑のオーラを放出し、一定確率で\n敵ＨＰの５％を吸収する。",
   "refs": 1,
-  "en": "Releases a bewitching aura. May drain 5% of an\nenemy's HP."
+  "en": "Releases a bewitching aura.\nMay drain 5% of a foe's HP."
  },
  {
   "id": "systemtext:0474:00",
   "jp": "桜吹雪の衝撃波を起こす攻撃。\n敵を２マス吹き飛ばす。",
   "refs": 1,
-  "en": "A shockwave of swirling cherry blossoms. Knocks\nenemies back 2 squares."
+  "en": "A cherry-blossom shockwave.\nKnocks foes back 2 squares."
  },
  {
   "id": "systemtext:0475:00",
   "jp": "ターン終了まで攻撃力・防御力強化\nＨＰ減少量に比例して強化率上昇",
   "refs": 1,
-  "en": "Raises Attack and Defense until the turn ends.\nThe lower your HP, the bigger the boost."
+  "en": "Ups Attack and Defense this\nturn, more the lower your HP."
  },
  {
   "id": "systemtext:0476:00",
   "jp": "敵の攻撃を受ける際、１度だけ一定\n確率で回避してカウンター攻撃。",
   "refs": 1,
-  "en": "May dodge an enemy attack once and strike back\nwith a counter."
+  "en": "Once, may dodge an enemy\nattack and counter."
  },
  {
   "id": "systemtext:0477:00",
   "jp": "剣舞のような流麗な攻撃。\n一定確率で敵を睡眠状態にする。",
   "refs": 1,
-  "en": "A graceful attack like a sword dance. May put\nenemies to sleep."
+  "en": "A graceful sword-dance\nattack. May put foes to sleep."
  },
  {
   "id": "systemtext:0478:00",
   "jp": "蹴りによる範囲攻撃。\n敵にダメージを与える。",
   "refs": 1,
-  "en": "An area attack with a\nkick. Damages enemies."
+  "en": "An area attack with a kick.\nDamages enemies."
  },
  {
   "id": "systemtext:0479:00",
@@ -2427,7 +2427,7 @@
   "id": "systemtext:0498:00",
   "jp": "攻撃力　%4d　攻撃力増加量%3d％",
   "refs": 1,
-  "en": "Attack %4d  Attack Boost %3d%%"
+  "en": "Attack %4d  Boost %3d%%"
  },
  {
   "id": "systemtext:0500:00",
@@ -2493,7 +2493,7 @@
   "id": "systemtext:0528:00",
   "jp": "愛%d　友%d　Lv＝（愛＋友）÷ 2",
   "refs": 1,
-  "en": "Love %d  Friendship %d  Lv = (Love +\nFriendship)/2"
+  "en": "Love %d  Friendship %d"
  },
  {
   "id": "systemtext:0530:00",

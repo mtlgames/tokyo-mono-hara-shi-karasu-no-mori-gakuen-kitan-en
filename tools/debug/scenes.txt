@@ -63,6 +63,8 @@ stress_names_battle from=dun1_direct set=name_given=ＷＷＷＷＷ,name_family=
 
 # --- shops: FNxx_26/27 NPC scripts; a block holding only `shop00` opens the shop (block= starts the script there)
 shop       script=FN08_27 block=3 set=chapter=8 mash=600:-
+# quest shop: buy the offered quest (random each run), accept it, My Quests > the quest: title ticker + hand-in popup
+shop_buy   from=shop set=money=9999999 route=6 circle;200 -;6 circle;200 -;10 left;60 -;6 circle;200 -;6 circle;150 -;10 left;60 -;6 circle;200 -;6 circle;150 -;6 down;60 -;6 circle;150 -;6 circle;150 -;6 circle;150 -
 # trade (tradeNN): from a warp the item list is not drawn (black), circle shows its このアイテムを渡しますか？ dialog
 trade      script=FN05_25 block=3 set=chapter=5 mash=600:- route=600 -;6 circle;150 -
 

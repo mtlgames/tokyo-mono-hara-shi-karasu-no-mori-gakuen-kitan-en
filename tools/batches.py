@@ -186,7 +186,8 @@ def wrapped_lines(key):
 # columns whose box wraps by itself every N bytes, mid-word in English: (box wrap, stored line max)
 # dungeon Q&A panel body: the box breaks at 38 bytes, a 37-char line touches its right edge (work/qa/warp/w6/dun_tut_qa)
 # phone mail body: breaks at 38 bytes too, the 37th-38th chars draw past the panel (user report, mail:0001:08)
-TABLE_WRAP = {"help:08": (38, 35), "mail:08": (38, 35)}
+# phone glossary body: breaks at 38 bytes too ("Shishid / o", issue #5), a 37-char line runs into the pink frame
+TABLE_WRAP = {"help:08": (38, 35), "mail:08": (38, 35), "dictionary:10": (38, 35)}
 
 
 EBOOT_LIMIT = {"eboot:2b733c": 8}  # 楼 surname "Takadono": a 1-kanji name field, shown like 幸徳路 "Kotokuji"
@@ -253,7 +254,7 @@ def shape(entry, en):
     if f.startswith("table:"):
         jp = entry["jp"].split("\n")
         own = max(len(s.encode("cp932")) for s in jp)
-        if len(jp) > 1 and "\n" not in en and " / " not in en and len(en) > own:
+        if len(jp) > 1 and "\n" not in en and " / " not in en and len(en) > own and col_key(entry) not in TABLE_WRAP:
             # a multi-line JP box (bubble, dialog) wider-than-JP English on one line can run past the box: the
             # column max is no box width when a column feeds several boxes. Keep the JP line count, balanced.
             words = en.split(" ")
@@ -310,7 +311,27 @@ def width_problems(entry, en):
         lim = TABLE_PX.get(col_key(entry))
         if lim and any(px(x) > lim for x in lines):
             return [f"line over {lim}px: {[px(x) for x in lines]}"]
+        if entry["id"] in MENU_BOX:
+            lim, n = MENU_BOX[entry["id"]]
+            w = [menu_px(x) for x in lines]
+            if len(lines) > n or max(w) > lim:
+                return [f"over {n} lines of {lim}px in advfont14 (%d at max digits): {w}"]
     return []
+
+
+def menu_px(s):
+    """advfont14 width with each %Nd at N digits (%d at 2) and %% as one %."""
+    s = re.sub(r"%(\d)d", lambda m: "0" * int(m[1]), s).replace("%d", "00").replace("%%", "%")
+    return sum(menu_widths().get(ord(c), 14) for c in s)
+
+
+# fixed boxes drawn in advfont14 that neither wrap nor clip (id: (px, lines); issue #5 screenshots):
+# report card partner page, text from x ~251 to the box's inner edge ~472: skill description 2 lines, stat rows and
+# the Love/Friendship row 1 line; quest shop hand-in popup (View/Report/Decline) from x ~402 to the screen edge
+MENU_BOX = {**{f"systemtext:{n:04d}:00": (216, 2) for n in range(462, 480)},
+            **{f"systemtext:{n:04d}:00": (216, 1) for n in (494, 496, 497, 498, 500, 502, 507, 508, 510, 512, 513,
+                                                             515, 528)},
+            **{f"questshoptext:{n:04d}:00": (70, 1) for n in (28, 29, 30)}}
 
 
 # px limits per table column, in sysfont18 px (the box draws smaller, but in proportion): buddy bubble lines of

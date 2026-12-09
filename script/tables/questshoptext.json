@@ -165,19 +165,19 @@
   "id": "questshoptext:0028:00",
   "jp": "詳細を確認",
   "refs": 1,
-  "en": "View Details"
+  "en": "Details"
  },
  {
   "id": "questshoptext:0029:00",
   "jp": "　達成報告",
   "refs": 1,
-  "en": "Report Results"
+  "en": "Report"
  },
  {
   "id": "questshoptext:0030:00",
   "jp": "依頼を断る",
   "refs": 1,
-  "en": "Decline Quest"
+  "en": "Decline"
  },
  {
   "id": "questshoptext:0031:00",
