@@ -40,6 +40,12 @@ dictionary, mail and system messages; the title screen, menus and banners drawn 
 chapter cards and movies' on-screen text; the credits (staff names in Western order).
 Voiced lines and songs stay Japanese audio.
 
+Changes in v1.0.4
+- My Room packages: opening a package that holds a BGM track, ringtone or interior item no longer
+  crashes (the Yes!! Subliminal prize in chapter 5, for one). Thanks to Raphixia for the report
+  and the savestate. Load an in-game save after patching: a savestate made on an older version
+  keeps the old text in memory and still crashes.
+
 Changes in v1.0.3
 - Name entry: the name fields take 6 letters (were cut at 3). Thanks to Raphixia for the report.
 - Message log (SELECT during dialogue): no longer crashes on opening or scrolling with R/L, and

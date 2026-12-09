@@ -29,6 +29,8 @@ Updated at the end of every session. Keep it to what the next session needs; his
   6.60; a plugin enabled in games reproduces it). Commented with that diagnosis and asked for the unpatched
   ISO test on the same console plus a VSH-only plugin check; `docs/release-readme.txt` known issues now says
   so. **Next:** waiting on the reporter's answer; do not close the issue until the JP-ISO test is in.
+- **v1.0.4 released 2026-12-09** (issue #4 fix): patch SHA-1 9e80022897d4b7fa875abb42df064f2da3b3e81a, patched ISO
+  d78a8c17cf526204ddf1f4842e1829d253321b04; visual-tour gate waived for this hotfix (only systemtext 248-250).
 - **Issue #4 (2026-12-08, PPSSPP 1.20.4, v1.0.3): crash on opening the Yes!! Subliminal prize package in My Room
   (ch5 afternoon, after buying an instrument).** Fixed. Reporter's state `work/states/issue4.ppst` (package
   list: `issue4_list.ppst`). Cause: the package-reward code 0x08967770 sprintf's its notice into an 80-byte stack
