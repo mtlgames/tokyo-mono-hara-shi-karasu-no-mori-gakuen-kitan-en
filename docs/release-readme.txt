@@ -40,6 +40,14 @@ dictionary, mail and system messages; the title screen, menus and banners drawn 
 chapter cards and movies' on-screen text; the credits (staff names in Western order).
 Voiced lines and songs stay Japanese audio.
 
+Changes in v1.0.5
+- Quest shop: the View Details / Report Results / Decline Quest menu no longer runs off the
+  screen (now Details / Report / Decline), and the quest title bar puts spaces between its words.
+- Report card, partner page: skill descriptions fit their box in two lines, and the Love /
+  Friendship row fits on one line (the level formula is dropped).
+- Phone glossary: entries no longer break words across lines or run into the frame.
+  Thanks to Raphixia for the report and screenshots.
+
 Changes in v1.0.4
 - My Room packages: opening a package that holds a BGM track, ringtone or interior item no longer
   crashes (the Yes!! Subliminal prize in chapter 5, for one). Thanks to Raphixia for the report

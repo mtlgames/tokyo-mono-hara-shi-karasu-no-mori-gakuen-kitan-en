@@ -2,6 +2,8 @@
 
 Updated at the end of every session. Keep it to what the next session needs; history is in git.
 
+- **v1.0.5 released 2026-12-09** (issue #5 fixes): patch SHA-1 20b50548282b389841c760b1d9ad77502fef8b70, zip
+  2c520091, patched ISO 0415746b3e087b986d1d298af61bb9689ed01a95; visual-tour gate waived by the owner for this hotfix.
 - **Issue #5 (2026-12-09, v1.0.4, text running off boxes; reporter Raphixia):** five fixes. (1) Quest shop hand-in
   popup questshoptext 28-30 -> Details/Report/Decline (70 px; verified, scene `shop_buy`). (2) Quest title ticker
   (My Quests, top bar) glued its words ("Gojo BridgeVia the West Door"): `engine.quest_title` routes the 6 strcat
