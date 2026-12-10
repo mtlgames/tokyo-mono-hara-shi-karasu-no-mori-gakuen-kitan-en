@@ -15,7 +15,8 @@ Updated at the end of every session. Keep it to what the next session needs; his
   ○ with every thread waiting; PPSSPPHeadless qa-2 then runs past the `cpu.runUntilTime` target and never sends
   `cpu.stepping`, so the client waited forever (emulator alive, emulated time racing on; pressing ○ advanced the
   text). `pspdbg.Session.wait_stop` polls `cpu.status` and stops the CPU itself; v1.0.5 now completes `dun1`.
-  `psp.Run.run_to` (skill, used by `route()`) has the same wait and is not fixed.
+  The skill's `psp.Run.run_to` got the same fix (`Run.wait_stop`, skill repo 37c7a1b, not pushed; the installed
+  plugin copy is still the old one until it updates). Review shots for #6: work/qa/issue6/.
 - **Issue #5 (2026-12-09, v1.0.4, text running off boxes; reporter Raphixia):** five fixes. (1) Quest shop hand-in
   popup questshoptext 28-30 -> Details/Report/Decline (70 px; verified, scene `shop_buy`). (2) Quest title ticker
   (My Quests, top bar) glued its words ("Gojo BridgeVia the West Door"): `engine.quest_title` routes the 6 strcat
