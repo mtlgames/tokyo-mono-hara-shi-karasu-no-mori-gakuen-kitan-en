@@ -189,11 +189,17 @@ def name_bytes(s):
 
 
 BUTTONS = "×○△□▲▼"  # button marks (and the status page's ▲▼): the fonts' own SJIS glyphs, as the JP uses them
+# columns (stem:col) or EBOOT ids drawn in the condensed Latin set (fontpatch.CONDENSED), issue #6: dungeon map floor
+# list (~93 px wide) and the hub map title 焼却炉地下 (x 378 to the screen edge; 98 px condensed)
+CONDENSED_COLS = {"dungeonfloorinfo:00", "eboot:2b45e4"}
 
 
 def ascii_bytes(s, what):
     if is_name(what):
         return name_bytes(s)
+    if what.split(":")[0] + ":" + what.split(":")[-1] in CONDENSED_COLS:
+        import fontpatch
+        return fontpatch.condense(s)
     if all(" " <= c <= "~" or c in "\n\r\t" + BUTTONS for c in s):
         return s.encode("cp932")
     raise ValueError(f"{what}: C-string text must be ASCII (or the {BUTTONS} marks) here: {s!r}")

@@ -16,6 +16,17 @@ FONTS = [f"app_init.pak/system/font/{n}.ipk" for n in ("advfont08", "advfont14",
 SPECIAL = {" ": "　", "'": "’", '"': "”"}
 DASH = "―"  # SJIS 815C: script text "--" (a full-width dash glyph)
 KEEP = "~"  # its stand-in ～ keeps the font's own wave dash: the ASCII tilde glyph is a tiny raised dash
+# Condensed Latin for lists too narrow for the font (dungeon map floor list, issue #6): these chars are stored as the
+# single-byte half-width kana codes 0xA1.. (unused by English text; same byte length as ASCII, so no buffer grows),
+# whose glyphs become the font's own ASCII glyph squeezed to CONDENSE of its width. Digits stay plain ASCII.
+CONDENSED = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz '-.!?,&"
+CONDENSE = 0.68
+assert len(CONDENSED) <= 0xDF - 0xA1 + 1
+
+
+def condense(t):
+    """English text -> C-string bytes in the condensed set (other chars plain ASCII)."""
+    return b"".join(bytes([0xA1 + CONDENSED.index(c)]) if c in CONDENSED else c.encode("ascii") for c in t)
 
 
 def fw(c):
@@ -51,7 +62,28 @@ def patch(data):
             ink = max((x + 1 for r in g for x, v in enumerate(r) if v), default=0)
             f.set_glyph(k2, g)
             f.set_metrics(k2, max(w, ink - 1), h)
+    for i, c in enumerate(CONDENSED):
+        k, k2 = f.codes.get(ord(c)), f.codes.get(0xA1 + i)
+        if k is not None and k2 is not None:
+            g, ink = squeeze(f.glyph(k), CONDENSE)
+            f.set_glyph(k2, g)
+            f.set_metrics(k2, max(round(f.metrics(k)[0] * CONDENSE), ink - 1), f.metrics(k)[1])
     return bytes(f.data)
+
+
+def squeeze(rows, scale):
+    """4-bit glyph rows -> (rows resampled to `scale` of their ink width, new ink width)."""
+    from PIL import Image
+    ink = max((x + 1 for r in rows for x, v in enumerate(r) if v), default=0)
+    if not ink:
+        return rows, 0
+    im = Image.new("L", (ink, len(rows)))
+    im.putdata([v * 17 for r in rows for v in r[:ink]])
+    nw = max(1, round(ink * scale))
+    im = im.resize((nw, len(rows)), Image.LANCZOS)
+    # 1.2: thin stems lose contrast in the resample
+    px = [min(15, round(v * 1.2 / 17)) for v in im.getdata()]
+    return [px[y * nw:(y + 1) * nw] for y in range(len(rows))], nw
 
 
 if __name__ == "__main__":
@@ -59,4 +91,5 @@ if __name__ == "__main__":
         assert len(fw(c).encode("cp932")) == 2, c
     assert to_sjis_text("It's {px}!\nOK") == "Ｉｔ’ｓ　{px}！\nＯＫ"
     assert to_sjis_text("so--{pn}-") == "ｓｏ―{pn}－"
+    assert condense("Ab 1") == bytes([0xA1, 0xA1 + 27, 0xA1 + 52]) + b"1"
     print("ok")

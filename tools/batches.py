@@ -311,12 +311,33 @@ def width_problems(entry, en):
         lim = TABLE_PX.get(col_key(entry))
         if lim and any(px(x) > lim for x in lines):
             return [f"line over {lim}px: {[px(x) for x in lines]}"]
+        import insert
+        if col_key(entry) in insert.CONDENSED_COLS and condensed_px(en) > FLOOR_LIST_PX:
+            return [f"over {FLOOR_LIST_PX}px in condensed advfont14 ({condensed_px(en)})"]
         if entry["id"] in MENU_BOX:
             lim, n = MENU_BOX[entry["id"]]
             w = [menu_px(x) for x in lines]
             if len(lines) > n or max(w) > lim:
                 return [f"over {n} lines of {lim}px in advfont14 (%d at max digits): {w}"]
     return []
+
+
+# dungeon map floor list: text start to the panel's inner edge (issue #6 screenshots, ~4.9x scale)
+FLOOR_LIST_PX = 93
+
+
+@lru_cache(None)
+def condensed_widths():
+    """{char: advance} of fontpatch.CONDENSED in the patched advfont14."""
+    import fontpatch
+    from ipk import Font
+    from source import members
+    f = Font(fontpatch.patch(next(d for _, d in members("app_init.pak/system/font/advfont14.ipk"))))
+    return {c: f.metrics(f.codes[0xA1 + i])[0] for i, c in enumerate(fontpatch.CONDENSED)}
+
+
+def condensed_px(s):
+    return sum(condensed_widths().get(c) or menu_widths().get(ord(c), 14) for c in s)
 
 
 def menu_px(s):

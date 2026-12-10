@@ -98,7 +98,7 @@ lookup 0x08A01C38 (binary search by code), 0x08A01CB0/0x08A01D88 GetGlyph(font, 
 | choice cursor | highlight = len*18 px wide (bytes-based), one row | work/qa/choice_bar_zoom.png |
 | dungeon area label (EBOOT `%s　%s`) | ~370 px, one line at x 5 (to the minimap) | bpsweep + marker dun1 |
 | HUD label systemtext:0411 (良好, field status) | **40 bytes** ok, 48 crash | `--qa` byte tests, work/qa/buf0411.log |
-| phone mail body (mail:08) | box breaks every **38 bytes** by itself (mid-word); stored at **35 chars** a line (`batches.TABLE_WRAP`), 37 lines max (JP's longest); the 37th-38th char draws past the panel | scene `phone_mail_open`, work/qa/warp/mailfix/zoom_mission.png |
+| phone mail body (mail:08) | box breaks every **38 bytes** by itself (mid-word); stored at **35 chars** a line (`batches.TABLE_WRAP`), 37 lines max (JP's longest once wrapped; JP's most `\n` lines is 29, and 0069/0081 now stay within 29); the 37th-38th char draws past the panel | scene `phone_mail_open`, work/qa/warp/mailfix/zoom_mission.png |
 | phone glossary body (dictionary:10) | breaks at **38 bytes** by itself like mail:08 ("Shishid / o", issue #5); stored at **35 chars** (`batches.TABLE_WRAP`), 27 lines max | reporter's shots (issue #5); not reached in a warp (no entries owned at field_ch01) |
 | report card partner page (systemtext 0462-0479 skill text, 0494-0528 stat rows) | advfont14, x ~251 to the box's inner edge ~472: **216 px**, skill text 2 lines, stat rows and the Love row 1 line (`batches.MENU_BOX`) | issue #5 shots: every cut-off line measured 225-233 px in advfont14 at the screen edge |
 | quest shop hand-in popup (questshoptext 28-30) | x ~402 to the screen edge: **70 px** | scene `shop_buy` (work/qa/warp/shop_buy f001654) |
@@ -111,6 +111,7 @@ Text never wraps or shrinks: past the budget it overlaps the next element or the
 |---|---|---|
 | every menu | bottom help bar labels (systemtext 0007-0011 etc.) | **fixed slots**: icons stay where the JP layout put them (verified: same x in orig and long); ~40-55 px per label (△/▢/✕/○), ~95 px for the SELECT label. Tight: candidate for engine work (lay icons out by text width) before abbreviating |
 | field | floor list right (EBOOT 2b1f28..) | ~90 px (x 384 to screen edge) |
+| dungeon map | floor list left (dungeonfloorinfo:00) | **93 px** text start to the panel's inner edge, clipped there (issue #6 shots). 183/229 names were wider (up to 137): the column is stored in the condensed set (`fontpatch.CONDENSED`, half-width kana codes 0xA1.. drawn as Latin at 0.68 width, `insert.CONDENSED_COLS`), lint `batches.FLOOR_LIST_PX` |
 | main menu | items (systemtext 40500-40504, 40045, 40023) | start x fixed per item (JP right-aligned at 432, staggered); text may run to ~470: 90-130 px |
 | item list | item names (item.json) | ~145 px (x 62 to the count column ~210) |
 | item list | description line (x 260) | ~210 px |

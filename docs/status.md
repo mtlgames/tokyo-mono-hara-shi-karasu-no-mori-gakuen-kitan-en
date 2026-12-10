@@ -4,6 +4,19 @@ Updated at the end of every session. Keep it to what the next session needs; his
 
 - **v1.0.5 released 2026-12-09** (issue #5 fixes): patch SHA-1 20b50548282b389841c760b1d9ad77502fef8b70, zip
   2c520091, patched ISO 0415746b3e087b986d1d298af61bb9689ed01a95; visual-tour gate waived by the owner for this hotfix.
+- **Issue #6 (2026-12-10, v1.0.5, dungeon map room names cut off; reporter Raphixia):** floor names and the hub
+  title drawn in a condensed Latin set (D27; all 229 within 93 px, widest 91). Verified: scene `dun_map_list` (hub
+  map, ○): "Incinerator Basement" + worst case "Shell Mound Room" forced in via `--qa work/qa_floor.tsv` both fit;
+  help label "Depth" no longer runs under ✕Back. NOT seen: the multi-floor list with scrollbar (reporter's layout;
+  budget from their shots). Quest places aligned with map names ("Divining Room", "Bell Room"). Mail 0069/0081
+  re-flowed to <= 29 `\n` lines (JP max). New scenes `dun_map`, `dun_map_list` (from `dun1`). Not committed/released.
+- **OPEN, serious: emulator hang in chapter-1 dungeon (found 2026-12-10).** Scene `dun1` (DG01_00) freezes
+  PPSSPPHeadless qa-2 (debugger socket stops answering) at ~f7450, when the first room's event starts. JP and
+  v1.0/v1.0.1 pass; v1.0.2-v1.0.5 hang. Bisected to the v1.0.2 mail re-wrap, then to mail:0076 alone, BUT the same
+  re-wrap with "Dang"->"Darn" passes: layout/size-sensitive (zdv compressed size of the table pak? heap layout), so a
+  latent memory bug or an emulator quirk, not mail text. Current tree happens to pass. Not checked on real hardware
+  or PPSSPP GUI 1.20.4. Next: find which build artefact differs (compressed sizes) and catch the hang with
+  `--log`/memory breakpoints; test v1.0.5 dun1 in PPSSPP GUI.
 - **Issue #5 (2026-12-09, v1.0.4, text running off boxes; reporter Raphixia):** five fixes. (1) Quest shop hand-in
   popup questshoptext 28-30 -> Details/Report/Decline (70 px; verified, scene `shop_buy`). (2) Quest title ticker
   (My Quests, top bar) glued its words ("Gojo BridgeVia the West Door"): `engine.quest_title` routes the 6 strcat
