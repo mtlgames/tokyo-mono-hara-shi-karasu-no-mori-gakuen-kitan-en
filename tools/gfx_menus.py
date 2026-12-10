@@ -209,7 +209,8 @@ def ui_map04():
     # left tab strip: the game stacks 24px cells top to bottom (offsets from ui_map.g2d)
     # one caption "All Map": All ends at the bottom of its stack, Map starts at the top of the next (was a wide gap)
     a.stack([(0, 0, 24, 24), (0, 24, 24, 24)], "All", size=15, align="r")                  # 全 体
-    a.stack([(0, 48, 24, 16, 0), (24, 48, 16, 16, 8), (25, 0, 23, 24, 1)], "Map", size=15, align="l")  # マ ッ プ
+    # マ ッ プ: gfx.LAYOUT (MAP_TAB) packs the three quads into one column, ッ 4 px right of マ and プ
+    a.stack([(0, 48, 24, 16, 0), (24, 48, 16, 16, 4), (25, 0, 23, 24, 0)], "Map", size=15, align="l")
     # 24px cells hold two short lines (a 6-letter word rotated would need ~45px)
     for cell, word in [((48, 0, 24, 24), "Spr\ning"), ((48, 25, 24, 23), "Sum\nmer"),
                        ((72, 0, 24, 24), "Aut\numn"), ((72, 25, 24, 23), "Win\nter")]:  # 春 夏 秋 冬

@@ -17,6 +17,9 @@ Updated at the end of every session. Keep it to what the next session needs; his
   text). `pspdbg.Session.wait_stop` polls `cpu.status` and stops the CPU itself; v1.0.5 now completes `dun1`.
   The skill's `psp.Run.run_to` got the same fix (`Run.wait_stop`, skill repo 37c7a1b, not pushed; the installed
   plugin copy is still the old one until it updates). Review shots for #6: work/qa/issue6/.
+- **Map tab "All Map" (2026-12-10):** "Map" read "M:ın": the game places マ/ッ/プ with a 4 px gap and an overlap.
+  `gfx.MAP_TAB` LAYOUT packs ッ/プ under マ (7 copies in ui_map.g2d), `gfx_menus.ui_map04` slices to match.
+  Verified in `dun_map_list` (work/qa/issue6/5_all_map_tab_fixed.png).
 - **Issue #5 (2026-12-09, v1.0.4, text running off boxes; reporter Raphixia):** five fixes. (1) Quest shop hand-in
   popup questshoptext 28-30 -> Details/Report/Decline (70 px; verified, scene `shop_buy`). (2) Quest title ticker
   (My Quests, top bar) glued its words ("Gojo BridgeVia the West Door"): `engine.quest_title` routes the 6 strcat

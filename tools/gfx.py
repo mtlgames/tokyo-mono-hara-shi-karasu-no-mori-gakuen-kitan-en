@@ -63,6 +63,14 @@ LAYOUT = [
     (SAVELOAD, 0x6E0, "1d000d0034001400080018001f001f00", "00000000000000007f006f007f006f00", "load"),
     (SAVELOAD, 0x700, "3800050047001c00300000003f001700", "00000000000000007f006f007f006f00", "load"),
 ]
+# Map tab "All Map" (ui_map.g2d, 7 copies): マ y 55-70, ッ y 75-90 at x+8, プ y 89-112 left a 4 px gap and an overlap
+# inside the word, which sliced "Map" apart. ッ and プ now follow マ with no gap, ッ centred on the column
+# (gfx_menus.ui_map04 slices the lettering the same way). Quads: x0,y0,x1,y1 inclusive, then the uv.
+MAP_TAB = "system/_ui_map.pak/system/ui_map.g2d"
+LAYOUT += [(MAP_TAB, o, "29ff4b0038ff5a00", "25ff470034ff5600", "all map tab ッ")
+           for o in (0x3C0, 0x484, 0x5A8, 0x6CC, 0x7F0, 0x914, 0x173C)]
+LAYOUT += [(MAP_TAB, o, "22ff590038ff7000", "21ff570037ff6e00", "all map tab プ")
+           for o in (0x3E0, 0x4E4, 0x608, 0x72C, 0x850, 0x954, 0x179C)]
 SAVE_STRIP, LOAD_STRIP = (56, 88, 70, 16), (0, 112, 66, 16)  # atlas rects of the two words (quads above)
 
 
