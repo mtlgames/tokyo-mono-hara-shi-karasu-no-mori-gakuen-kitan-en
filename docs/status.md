@@ -2,6 +2,9 @@
 
 Updated at the end of every session. Keep it to what the next session needs; history is in git.
 
+- **v1.0.6 packaged 2026-12-10, NOT published** (issue #6 fixes): release/v1.0.6/, patch SHA-1
+  5ad85cf8149be72be34bf17e65fe97b0529639d4, zip f16ab57d, patched ISO 5a727d1045bd51b937e5f62836d77dbf795ac827;
+  visual-tour gate waived by the owner (hotfix, reviewed work/qa/issue6). Next: push, GitHub release, reply on #6.
 - **v1.0.5 released 2026-12-09** (issue #5 fixes): patch SHA-1 20b50548282b389841c760b1d9ad77502fef8b70, zip
   2c520091, patched ISO 0415746b3e087b986d1d298af61bb9689ed01a95; visual-tour gate waived by the owner for this hotfix.
 - **Issue #6 (2026-12-10, v1.0.5, dungeon map room names cut off; reporter Raphixia):** floor names and the hub
