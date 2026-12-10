@@ -40,6 +40,14 @@ dictionary, mail and system messages; the title screen, menus and banners drawn 
 chapter cards and movies' on-screen text; the credits (staff names in Western order).
 Voiced lines and songs stay Japanese audio.
 
+Changes in v1.0.6
+- Dungeon map: room names in the floor list and the map title no longer run off the panel
+  (drawn in narrower letters); the "Change Depth" label no longer runs under "Back", and the
+  "All Map" tab reads correctly.
+- Quests: places that point at a dungeon room now use the room's map name ("Divining Room",
+  "Bell Room" for the Temple Bell Room).
+  Thanks to Raphixia for the report and screenshots.
+
 Changes in v1.0.5
 - Quest shop: the View Details / Report Results / Decline Quest menu no longer runs off the
   screen (now Details / Report / Decline), and the quest title bar puts spaces between its words.
