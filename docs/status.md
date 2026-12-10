@@ -8,15 +8,14 @@ Updated at the end of every session. Keep it to what the next session needs; his
   title drawn in a condensed Latin set (D27; all 229 within 93 px, widest 91). Verified: scene `dun_map_list` (hub
   map, ○): "Incinerator Basement" + worst case "Shell Mound Room" forced in via `--qa work/qa_floor.tsv` both fit;
   help label "Depth" no longer runs under ✕Back. NOT seen: the multi-floor list with scrollbar (reporter's layout;
-  budget from their shots). Quest places aligned with map names ("Divining Room", "Bell Room"). Mail 0069/0081
-  re-flowed to <= 29 `\n` lines (JP max). New scenes `dun_map`, `dun_map_list` (from `dun1`). Not committed/released.
-- **OPEN, serious: emulator hang in chapter-1 dungeon (found 2026-12-10).** Scene `dun1` (DG01_00) freezes
-  PPSSPPHeadless qa-2 (debugger socket stops answering) at ~f7450, when the first room's event starts. JP and
-  v1.0/v1.0.1 pass; v1.0.2-v1.0.5 hang. Bisected to the v1.0.2 mail re-wrap, then to mail:0076 alone, BUT the same
-  re-wrap with "Dang"->"Darn" passes: layout/size-sensitive (zdv compressed size of the table pak? heap layout), so a
-  latent memory bug or an emulator quirk, not mail text. Current tree happens to pass. Not checked on real hardware
-  or PPSSPP GUI 1.20.4. Next: find which build artefact differs (compressed sizes) and catch the hang with
-  `--log`/memory breakpoints; test v1.0.5 dun1 in PPSSPP GUI.
+  budget from their shots). Quest places aligned with map names ("Divining Room", "Bell Room"). New scenes
+  `dun_map`, `dun_map_list` (from `dun1`). Committed, not pushed/released.
+- **dun1 "hang" (2026-12-10) was the harness, not the game:** `dun1` timed out at ~f7450 on v1.0.2-v1.0.5 (and on
+  some builds only, flipping with unrelated text edits). At that moment the game sits at a dialogue box waiting for
+  ○ with every thread waiting; PPSSPPHeadless qa-2 then runs past the `cpu.runUntilTime` target and never sends
+  `cpu.stepping`, so the client waited forever (emulator alive, emulated time racing on; pressing ○ advanced the
+  text). `pspdbg.Session.wait_stop` polls `cpu.status` and stops the CPU itself; v1.0.5 now completes `dun1`.
+  `psp.Run.run_to` (skill, used by `route()`) has the same wait and is not fixed.
 - **Issue #5 (2026-12-09, v1.0.4, text running off boxes; reporter Raphixia):** five fixes. (1) Quest shop hand-in
   popup questshoptext 28-30 -> Details/Report/Decline (70 px; verified, scene `shop_buy`). (2) Quest title ticker
   (My Quests, top bar) glued its words ("Gojo BridgeVia the West Door"): `engine.quest_title` routes the 6 strcat
