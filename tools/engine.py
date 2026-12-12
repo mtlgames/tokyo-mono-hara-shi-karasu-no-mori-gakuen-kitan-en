@@ -111,6 +111,7 @@ def patch(p: Patcher):
     status_labels(p)
     status_name(p)
     ticker(p)
+    bond_labels(p)
     defense_value(p)
     money_plate(p)
     phone_settings(p)
@@ -833,6 +834,25 @@ def quest_title(p):
     p.d[off:off + len(code)] = code
     for site in QUEST_CATS:
         jal_to(p, site, STRCAT, va)
+
+
+# Bonds screen (相関図, square on the city/school map; issue #7): 0x08927C1C(obj, label, a2/a3 people, t0 vertical,
+# t1 cx, t2 cy) centres each label on (cx, cy), immediates per layout. JP writes the labels on the side edges
+# vertically (t0 = 1); English drew them as one horizontal line at y = cy - (chars x 14) / 2, up over the plates
+# and each other. Make them horizontal; the 3-person layout's pairs (same y, 48 px apart) stack in two rows between
+# the top plate and the player's, cx keeping a 179 px label (widest) on screen. (t0 site, t1 site, t2 site, cx, cy)
+BOND_EDGES = [(0x08928378, None, None, 108, 144), (0x089283A4, None, None, 370, 144),
+              (0x089285C8, 0x089285CC, 0x089285D4, 92, 58), (0x089285EC, 0x089285F0, 0x089285F8, 92, 96),
+              (0x08928610, 0x08928614, 0x0892861C, 388, 96), (0x08928634, 0x08928638, 0x08928640, 388, 58)]
+BOND_JP_XY = {0x089285CC: 48, 0x089285F0: 96, 0x08928614: 384, 0x08928638: 432}
+
+
+def bond_labels(p):
+    for t0, t1, t2, cx, cy in BOND_EDGES:
+        p.asm(t0, "move $t0, $zero", [0x24080001])
+        if t1:
+            p.asm(t1, f"addiu $t1, $zero, {cx}", [0x24090000 | BOND_JP_XY[t1]])
+            p.asm(t2, f"addiu $t2, $zero, {cy}", [0x240A0068])
 
 
 def ticker(p):

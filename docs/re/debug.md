@@ -126,6 +126,11 @@ class's vtable and constructor.
   on the next field update: scene `myroom` (room=3). Myroom hotspots in chapter 1 and 13 alike: 机 (desk: record
   shelf, ○ 再生 = `myroom_desk`) and 出口; cross leaves to the city map 新宿区周辺 with every destination listed
   (`city_map`), so this also reaches the city free movement.
+- **Bonds 相関図 (verified, issue #7)**: square on the city map, enabled when the cursor row has people. City
+  list object 0x08D1A2F0 (city_map state), row i at +i*0x34: person ids s16 x5 at +0xD4 (-1 empty), count s16 at
+  +0xDE (0x088E3A5C sets help-bar flag +0x8A = Bonds from it; +0x88.. = End Roam/Look/Bonds/... enable bytes).
+  Chapter-1 free movement has nobody anywhere: `tools/debug/bonds.py` pokes ids (1 Zero, 2 Ichiru, 3 Toji, 4 Minori
+  ...) into row 3 and opens it. Labels: placer 0x08927C1C (engine.bond_labels), table 0x08ACB968 (257 ptrs).
 - **Album (not reached)**: `AppMyRoomReadInit` (vtable 0x08AC5AB0, 0x08962DB4) loads `_ui_myroom.pak` ui_myroom.g2d +
   ui_album.g2d on myroom entry; `AppMyRoomReadAlbum` (0x089616D4, object at mgr data +0x8C) loads
   `system/album_thum%02d.pak`; table `imagealbum.bin` (164 rows). The desk view shows only the record shelf with an

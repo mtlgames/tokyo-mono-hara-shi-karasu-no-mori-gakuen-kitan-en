@@ -2,6 +2,11 @@
 
 Updated at the end of every session. Keep it to what the next session needs; history is in git.
 
+- **Issue #7 (2026-12-13, v1.0.6, Bonds screen labels overlap names; reporter Raphixia): fixed, not released.**
+  JP writes side-edge labels vertically; English drew them as one horizontal line at y = cy - chars*7, up over the
+  plates. `engine.bond_labels`: those 6 labels horizontal, the 3-person pairs stacked in two rows. Verified with
+  `tools/debug/bonds.py` (1, 2, 3 people), shots work/qa/bpfix_sheet.png (before: bp_sheet.png, JP: bpjp_sheet.png).
+  Next: owner review, then v1.0.7 and answer #7.
 - **v1.0.6 released 2026-12-10** (issue #6 fixes; #6 closed and answered): release/v1.0.6/, patch SHA-1
   5ad85cf8149be72be34bf17e65fe97b0529639d4, zip f16ab57d, patched ISO 5a727d1045bd51b937e5f62836d77dbf795ac827;
   visual-tour gate waived by the owner (hotfix, reviewed work/qa/issue6). Releases are created with the minhnhattonthat gh account (nathantonsoniq gets 404).
