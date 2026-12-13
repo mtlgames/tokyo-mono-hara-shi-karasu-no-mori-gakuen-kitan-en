@@ -40,6 +40,12 @@ dictionary, mail and system messages; the title screen, menus and banners drawn 
 chapter cards and movies' on-screen text; the credits (staff names in Western order).
 Voiced lines and songs stay Japanese audio.
 
+Changes in v1.0.7
+- Bonds screen: the relationship labels on the side lines no longer cover the character names
+  or each other (written across instead of down, as English can't run vertically); with three
+  characters each pair of side labels is stacked in two rows.
+  Thanks to Raphixia for the report and screenshots.
+
 Changes in v1.0.6
 - Dungeon map: room names in the floor list and the map title no longer run off the panel
   (drawn in narrower letters); the "Change Depth" label no longer runs under "Back", and the
