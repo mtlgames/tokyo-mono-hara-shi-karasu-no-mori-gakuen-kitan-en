@@ -5,6 +5,9 @@ Updated at the end of every session. Keep it to what the next session needs; his
 - **v1.0.7 released 2026-12-13** (issue #7 fix; #7 closed and answered): release/v1.0.7/, patch SHA-1
   c60923ed709faf856485bbd38b81abc3d98f5101, zip ed06e6ab, patched ISO f2e55d8d549ff05da71af17a9daa7ff226d7f510;
   visual-tour gate waived by the owner (hotfix, reviewed work/qa/bpfix_sheet.png).
+- **Player guide (2026-12-13): docs/guide.md**, from the JP-version fan guides (West-East blog, GamerSky; atwiki and
+  gorillawiki refuse scripted fetches) with every name mapped to the patch's English (tables, choices). Boss HP and
+  puzzle steps not checked in play; post-game section marked unconfirmed. Not yet in the release zip.
 - **Card sources (answered on #7):** Peony Blue = `cget22` in fn05_07 (Shu's chapter-5 event, either choice; also
   gbuddy07); Willow Red = item 339 dropped by the extra boss Willow and Rain (enemy 135, connect_00 `ene_b_rain`),
   turned into the card at 0x089AD0B0. Card grants: `cget##` in .pwx, questrewarditem (card u16 after the items),
